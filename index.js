@@ -1,57 +1,58 @@
-function getComputerChoice() {
-    const value = Math.floor(Math.random() * 3);
-    if (value === 0) return "piedra";
-    if (value === 1) return "papel";
-    return "tijeras";
-}
+const container = document.querySelector(".container");
+const userPoints = document.querySelector(".userPoints");
+const pcPoints = document.querySelector(".pcPoints");
 
-function getHumanChoice() {
-    const input = prompt("Elige: Piedra, Papel o Tijeras").toLowerCase();
-    if (input === "piedra" || input === "papel" || input === "tijeras") {
-        return input;
-    }
-    return null;
+container.addEventListener("click", (event) => {
+  if (event.target.classList.contains("btn-jugada")) {
+    const playerSelection = event.target.id;
+    const computerChoice = getComputerChoice();
+    playRound(playerSelection, computerChoice);
+  }
+});
+
+function getComputerChoice() {
+  const value = Math.floor(Math.random() * 3);
+  if (value === 0) return "piedra";
+  if (value === 1) return "papel";
+  return "tijeras";
 }
 
 let humanScore = 0;
 let computerScore = 0;
-const playGame = 5;
+userPoints.textContent = "User Points: 0";
+pcPoints.textContent = "PC Points: 0";
 
 function playRound(humanChoice, computerChoice) {
-    if (humanChoice === computerChoice) {
-        console.log(`Empate: Ambos eligieron ${humanChoice}`);
-    } else if (
-        (humanChoice === "piedra" && computerChoice === "tijeras") ||
-        (humanChoice === "papel" && computerChoice === "piedra") ||
-        (humanChoice === "tijeras" && computerChoice === "papel")
-    ) {
-        humanScore++;
-        console.log(`Ganaste esta ronda: ${humanChoice} vence a ${computerChoice}`);
+  const result = document.querySelector(".result");
+
+  if (humanChoice === computerChoice) {
+    result.textContent = `Empate: Ambos eligieron ${humanChoice}`;
+  } else if (computerChoice === "tijeras" && humanChoice === "piedra") {
+    humanScore++;
+    userPoints.textContent = `User Points: ${humanScore}`;
+    result.textContent = `Ganas: la ${humanChoice} le gana a ${computerChoice}`;
+  } else if (computerChoice === "papel" && humanChoice === "tijeras") {
+    humanScore++;
+    userPoints.textContent = `User Points: ${humanScore}`;
+    result.textContent = `Ganas: la ${humanChoice} le gana a ${computerChoice}`;
+  } else if (computerChoice === "piedra" && humanChoice === "papel") {
+    humanScore++;
+    userPoints.textContent = `User Points: ${humanScore}`;
+    result.textContent = `Ganas: la ${humanChoice} le gana a ${computerChoice}`;
+  } else {
+    computerScore++;
+    pcPoints.textContent = `PC Points: ${computerScore}`;
+    result.textContent = `Perdistes: la ${computerChoice} le gana a ${humanChoice}`;
+  }
+  if (humanScore === 5 || computerScore === 5) {
+    if (humanScore === 5) {
+        result.textContent = "¡GANASTE EL JUEGO! Marcador: 5 - " + computerScore;
     } else {
-        computerScore++;
-        console.log(`Perdiste esta ronda: ${computerChoice} vence a ${humanChoice}`);
+        result.textContent = "PERDISTE EL JUEGO... Marcador: " + humanScore + " - 5";
     }
-}
-
-for (let i = 0; i < playGame; i++) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-
-    if (humanSelection !== null) {
-        playRound(humanSelection, computerSelection);
-        console.log(`Marcador -> Humano: ${humanScore} | PC: ${computerScore}`);
-    } else {
-        console.log("Entrada inválida, ronda no contada.");
-        i--;
-    }
-}
-
-console.log("--- Juego Terminado ---");
-console.log(`Marcador Final: Humano ${humanScore} - Computadora ${computerScore}`);
-if (humanScore > computerScore) {
-    console.log("¡Felicidades, ganaste el juego!");
-} else if (humanScore < computerScore) {
-    console.log("La computadora ganó el juego.");
-} else {
-    console.log("Es un empate final.");
+    humanScore = 0;
+    computerScore = 0;
+    userPoints.textContent = `User Points: 0`;
+    pcPoints.textContent = `PC Points: 0`;
+  }
 }
